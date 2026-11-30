@@ -292,12 +292,12 @@ export default function inventoryPage() {
   })
   const expireIn7 = products.filter(p => {
     const d = expiryDays(p)
-    return d !== null && d >= 0 && d <= 7 && hasStock(p)
+    return d !== null && d >= 0 && d <= 90 && hasStock(p)
   })
   // Everything expiring within the next 30 days (includes the 7-day group)
   const expireIn30 = products.filter(p => {
     const d = expiryDays(p)
-    return d !== null && d >= 0 && d <= 30 && hasStock(p)
+    return d !== null && d >= 0 && d <= 90 && hasStock(p)
   })
 
 
@@ -455,7 +455,6 @@ export default function inventoryPage() {
           value={totalStock.toLocaleString()}
         />
 
-
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 rounded-xl bg-white p-4 shadow-sm w-full mb-6">
         <div className="flex items-center gap-3 cursor-pointer hover:bg-gray-200 " onClick={() => setOpenInStock(true)}>
@@ -487,7 +486,7 @@ export default function inventoryPage() {
         </div>
         <div className="flex items-center gap-3 cursor-pointer hover:bg-gray-200 " onClick={() => setOpenExpires30(true)}>
           <div className="h-4 w-4 rounded-sm bg-amber-400"></div>
-          <p className="text-gray-700">Expires within 30 days: {expireIn30.length}</p>
+          <p className="text-gray-700">Expires within 90 days: {expireIn30.length}</p>
         </div>
         <div className="flex items-center gap-3 cursor-pointer hover:bg-gray-200" onClick={() => setOpenExpired(true)}>
           <div className="h-4 w-4 rounded-sm bg-red-600"></div>
