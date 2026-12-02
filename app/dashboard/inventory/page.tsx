@@ -430,7 +430,7 @@ export default function inventoryPage() {
           <div>
             <p className="text-sm font-semibold text-amber-800">⏳ Soon expires</p>
             <p className="text-sm text-amber-700">
-              {expireIn30.length} product{expireIn30.length === 1 ? '' : 's'} will expire within the next 30 days
+              {expireIn30.length} product{expireIn30.length === 1 ? '' : 's'} will expire within the next 90 days
               {expireIn7.length > 0 && ` (${expireIn7.length} within 7 days)`}.
             </p>
           </div>
@@ -724,7 +724,7 @@ export default function inventoryPage() {
       }
       {
         openExpires30 && (
-          <AllProducts title='Expires Within 30 Days' filteredProducts={expireIn30} open={openExpires30} onClose={() => setOpenExpires30(false)} fetchAllProduct={fetchAllProduct} />
+          <AllProducts title='Expires Within 90 Days' filteredProducts={expireIn30} open={openExpires30} onClose={() => setOpenExpires30(false)} fetchAllProduct={fetchAllProduct} />
         )
       }
       {
